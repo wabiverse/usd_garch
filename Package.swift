@@ -41,8 +41,8 @@ let package = Package(
     usd("usd_boost"),
     usd("usd_python"),
     usd("usd_tf"),
-    .package(url: "https://github.com/wabiverse/MetaOneTBB.git", from: "2.0.0"),
-    .package(url: "https://github.com/wabiverse/MetaTBB.git", from: "1.1.0"),
+    .package(url: "https://github.com/wabiverse/MetaOneTBB.git", from: "2.0.2"),
+    .package(url: "https://github.com/wabiverse/MetaTBB.git", from: "1.1.1"),
     .package(url: "https://github.com/wabiverse/MetaversePythonFramework.git", from: "3.11.9"),
   ],
   targets: [
@@ -69,6 +69,7 @@ let package = Package(
         .define("_ALLOW_KEYWORD_MACROS", to: "1", .when(platforms: [.windows])),
         .define("static_assert(_conditional, ...)", to: "", .when(platforms: [.windows])),
         .define("NOMINMAX", .when(platforms: [.windows])),
+        .define("WIN32_LEAN_AND_MEAN", .when(platforms: [.windows])),
       ],
       linkerSettings: [
         .linkedFramework("OpenGL", .when(platforms: [.macOS])),
@@ -88,6 +89,8 @@ let package = Package(
         .linkedLibrary("GLESv3", .when(platforms: [.android])),
         .linkedLibrary("vulkan", .when(platforms: [.android])),
         .linkedLibrary("opengl32", .when(platforms: Arch.OS.windows.platform)),
+        .linkedLibrary("gdi32", .when(platforms: [.windows])),
+        .linkedLibrary("user32", .when(platforms: [.windows])),
       ]
     ),
   ],
@@ -100,7 +103,7 @@ func usd(_ name: String) -> Package.Dependency
   if let root = ProcessInfo.processInfo.environment["SWIFTUSD_PACKAGES"] {
     return .package(path: "\(root)/\(name)")
   }
-  return .package(url: "https://github.com/wabiverse/\(name).git", exact: "26.11.5")
+  return .package(url: "https://github.com/wabiverse/\(name).git", exact: "26.11.6")
 }
 
 enum Arch
